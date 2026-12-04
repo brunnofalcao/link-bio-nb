@@ -133,10 +133,10 @@ h1 span{color:var(--luz);display:block}
 <div class="ph" aria-hidden="true"><img src="https://www.nutricaobrasil.com.br/assets/plenaria-bemvindo.jpg" alt="" width="1600" height="1068" fetchpriority="high" decoding="async"></div>
 <main class="c">
 <img class="logo up" style="--i:0" src="https://res.cloudinary.com/dlzrfhwin/image/upload/f_auto,q_auto,h_220/v1775583223/nb_Logotipo_05_c3tejv.png" alt="Nutrição Brasil" width="134" height="66">
-<p class="cd up" style="--i:1" role="status"><span class="so-breve">Lote Zero abre em</span><span class="so-aberto">Lote Zero fecha em</span><b id="cd">00d 00h 00m 00s</b><span class="so-fim">O Lote Zero 2027 fechou em 21/12</span></p>
+<p class="cd up" style="--i:1" role="status"><span class="so-breve" id="cdl">Lote Zero abre em</span><span class="so-aberto">Lote Zero fecha em</span><b id="cd">00d 00h 00m 00s</b><span class="so-fim">O Lote Zero 2027 fechou em 21/12</span></p>
 <span class="k up" style="--i:2">Lote Zero · Nutrição Brasil 2027</span>
 <h1 class="up" style="--i:2">2027 vai custar mais. <span>Você ainda pode pagar 2026.</span></h1>
-<p class="sub up so-breve" style="--i:3">De 10 a 21 de dezembro, qualquer edição de 2027 pelo valor de 2026. <strong>A lista de prioridade recebe o link três horas antes.</strong></p>
+<p class="sub up so-breve" style="--i:3">De 10 a 21 de dezembro, qualquer edição de 2027 pelo valor de 2026. <strong>Quinta, 10/12: às 10h para a lista de prioridade, ao meio-dia para todo mundo.</strong></p>
 <p class="sub up so-aberto" style="--i:3">Até segunda, 21/12, às 23h59, qualquer edição de 2027 pelo valor de 2026. <strong>O lote fecha e não volta.</strong></p>
 <p class="sub up so-fim" style="--i:3">O Lote Zero fechou, como avisamos. <strong>Entre na lista e saiba primeiro quando o próximo lote abrir.</strong></p>
 
@@ -165,8 +165,8 @@ h1 span{color:var(--luz);display:block}
 <div class="feito" id="ok" hidden>
 <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36"/><path d="m24 39 10 10 19-21"/></svg>
 <h2>Pronto. Você está na lista de prioridade.</h2>
-<p>No dia 10/12, às 10h, o link chega por e-mail e WhatsApp, três horas antes da abertura geral.</p>
-<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lote%20Zero%20Nutri%C3%A7%C3%A3o%20Brasil%202027%20abre%20%C3%A0s%2010h&dates=20261210T130000Z/20261210T133000Z&details=O%20link%20chega%20por%20e-mail%20e%20WhatsApp.%20Valor%20de%202026%20at%C3%A9%2021%2F12%2C%2023h59.%20https%3A%2F%2Fwww.nutricaobrasil.com.br%2Flotezero">Salvar na agenda</a>
+<p id="okp">No dia 10/12, às 10h, o link chega por e-mail e WhatsApp. Para todo mundo, o Lote Zero abre ao meio-dia.</p>
+<a class="btn" id="okb" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lote%20Zero%20Nutri%C3%A7%C3%A3o%20Brasil%202027%20abre%20%C3%A0s%2010h&dates=20261210T130000Z/20261210T133000Z&details=O%20link%20chega%20por%20e-mail%20e%20WhatsApp.%20Valor%20de%202026%20at%C3%A9%2021%2F12%2C%2023h59.%20https%3A%2F%2Fwww.nutricaobrasil.com.br%2Flotezero">Salvar na agenda</a>
 </div>
 </section>
 
@@ -203,8 +203,10 @@ h1 span{color:var(--luz);display:block}
 <p class="ft">O maior evento de nutrição do Brasil.<span>Um evento Science Play · @nutricaobrasiloficial</span></p>
 </main>
 <script>
-/* Mesmo relogio do site: antes de "abre" mostra o formulario; depois, leva para a pagina de venda; depois de "fecha", para a lista do proximo lote. */
-var LZ={abre:"2026-12-10T10:00:00-03:00",fecha:"2026-12-21T23:59:59-03:00"};
+/* Mesmo relogio do site: ate "abre_lista" mostra o formulario; entre "abre_lista" e "abre" a venda e so da lista
+   (quem entra na lista aqui ja recebe o botao de compra); depois de "abre", leva para a pagina de venda;
+   depois de "fecha", para a lista do proximo lote. */
+var LZ={abre_lista:"2026-12-10T10:00:00-03:00",abre:"2026-12-10T12:00:00-03:00",fecha:"2026-12-21T23:59:59-03:00"};
 var LZ_API="https://www.nutricaobrasil.com.br/api/lista";
 var LZ_RD_KEY="0d0a7a2c54867e2123724757fbd2280d"; /* token publico do RD (o mesmo do script do RD no site) */
 
@@ -302,14 +304,16 @@ function LinhasDeVida(cv,o){
 }
 
 (function(){
-  var html=document.documentElement,q=new URLSearchParams(location.search),tA=new Date(LZ.abre).getTime(),tF=new Date(LZ.fecha).getTime();
-  function modo(){var f=q.get('modo');if(f==='aberto'||f==='fim'||f==='breve')return f;var n=Date.now();return n>tF?'fim':n>=tA?'aberto':'breve';}
+  var html=document.documentElement,q=new URLSearchParams(location.search),tL=new Date(LZ.abre_lista).getTime(),tA=new Date(LZ.abre).getTime(),tF=new Date(LZ.fecha).getTime();
+  function modo(){var f=q.get('modo');if(f==='aberto'||f==='fim'||f==='breve')return f;if(f==='janela')return 'breve';var n=Date.now();return n>tF?'fim':n>=tA?'aberto':'breve';}
+  function janela(){var n=Date.now();return q.get('modo')==='janela'||(!q.get('modo')&&n>=tL&&n<tA);}
   function p2(n){return (n<10?'0':'')+n;}
   var cd=document.getElementById('cd'),atual='';
   function tic(){var m=modo(),n=Date.now();
     if(m!==atual){atual=m;html.setAttribute('data-lz',m);cd.style.display=m==='fim'?'none':'';
       if(m!=='breve')[].forEach.call(document.querySelectorAll('.ed[data-href]'),function(a){a.href=a.getAttribute('data-href');});}
-    var s=Math.max(0,Math.floor(((m==='breve'?tA:tF)-n)/1000));
+    var j=janela();document.getElementById('cdl').textContent=j?'Abre para todo mundo em':'Lote Zero abre em';
+    var s=Math.max(0,Math.floor(((m==='breve'?(j?tA:tL):tF)-n)/1000));
     cd.textContent=p2(Math.floor(s/86400))+'d '+p2(Math.floor(s%86400/3600))+'h '+p2(Math.floor(s%3600/60))+'m '+p2(s%60)+'s';}
   tic();setInterval(tic,1000);
   var f=document.querySelector('[data-lz-form]');
@@ -318,6 +322,10 @@ function LinhasDeVida(cv,o){
       try{gtag('event','generate_lead',{identificador:'lz27-lista-prioridade',city:d.edicao,state:d.uf,origem:'bio-instagram'});}catch(e){}
       try{fbq('track','Lead',{content_name:'lz27-lista-prioridade',city:d.edicao});}catch(e){}
       try{sessionStorage.removeItem('lz27_lead');}catch(e){}
+      try{localStorage.setItem('lz27_lista','1');}catch(e){}
+      if(janela()){ /* das 10h ao meio-dia de 10/12: quem entra na lista ja pode comprar */
+        document.getElementById('okp').textContent='O Lote Zero já está aberto para você, até segunda, 21/12, às 23h59.';
+        var b=document.getElementById('okb');b.textContent='Garantir meu valor de 2026';b.removeAttribute('target');b.href='https://www.nutricaobrasil.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=lz27&utm_content=lista&lista=1#edicoes';}
       document.getElementById('fw').hidden=true;var ok=document.getElementById('ok');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:'smooth'});}});
   [].forEach.call(document.querySelectorAll('[data-pick]'),function(a){a.addEventListener('click',function(){
     var id=a.getAttribute('data-pick');try{gtag('event','select_city',{city:id,origem:'bio'});}catch(e){}
