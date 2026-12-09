@@ -305,8 +305,9 @@ function LinhasDeVida(cv,o){
 
 (function(){
   var html=document.documentElement,q=new URLSearchParams(location.search),tL=new Date(LZ.abre_lista).getTime(),tA=new Date(LZ.abre).getTime(),tF=new Date(LZ.fecha).getTime();
-  function modo(){var f=q.get('modo');if(f==='aberto'||f==='fim'||f==='breve')return f;if(f==='janela')return 'breve';var n=Date.now();return n>tF?'fim':n>=tA?'aberto':'breve';}
-  function janela(){var n=Date.now();return q.get('modo')==='janela'||(!q.get('modo')&&n>=tL&&n<tA);}
+  var fm=/[.]vercel[.]app$|^localhost$|^127[.]0[.]0[.]1$/.test(location.hostname)?q.get('modo'):null; /* modo forcado so em endereco de previa */
+  function modo(){var f=fm;if(f==='aberto'||f==='fim'||f==='breve')return f;if(f==='janela')return 'breve';var n=Date.now();return n>tF?'fim':n>=tA?'aberto':'breve';}
+  function janela(){var n=Date.now();return fm==='janela'||(!fm&&n>=tL&&n<tA);}
   function p2(n){return (n<10?'0':'')+n;}
   var cd=document.getElementById('cd'),atual='';
   function tic(){var m=modo(),n=Date.now();
